@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMUELFLIX | Projeto Final Unificado</title>
+    
+    <!-- CÓDIGO CSS PURO -->
+    <style>
+        /* * styles/style.css
+         * Cores Principais: Fundo: #111827 (Escuro) | Destaque: #9333ea (Roxo) | Texto: #f9fafb (Claro)
+         */
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        /* ESTILOS GERAIS */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* CABEÇALHO / HEADER */
+        .cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            background-color: #1f2937;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.75rem;
+        }
+
+        .logo {
+            font-size: 2.25rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            color: #c084fc;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #f9fafb;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .nav-links a {
+            color: #f9fafb;
+            text-decoration: none;
+            font-size: 1.125rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a:hover {
+            color: #9333ea;
+        }
+
+        .btn-perfil {
+            background-color: #9333ea;
+            color: white;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-perfil:hover {
+            background-color: #7e22ce;
+        }
+
+        /* SEÇÃO DE DESTAQUE (HERO) */
+        .secao-destaque {
+            margin-bottom: 3rem;
+        }
+
+        .titulo-secao {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #f9fafb;
+            border-bottom: 2px solid #9333ea;
+            padding-bottom: 0.5rem;
+        }
+
+        .destaque-card {
+            background-color: #1f2937;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .destaque-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            opacity: 0.7;
+            min-height: 250px; /* Garante altura mínima em mobile */
+        }
+
+        .destaque-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 2rem 1rem; /* Ajuste para mobile */
+            width: 100%;
+            background: linear-gradient(to top, #111827, transparent);
+        }
+
+        .destaque-overlay h3 {
+            font-size: 2rem; /* Ajuste para mobile */
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .destaque-overlay p {
+            font-size: 1rem;
+            color: #d1d5db;
+            max-width: 40rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-assistir {
+            background-color: #9333ea;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background-color 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-assistir:hover {
+            background-color: #7e22ce;
+            transform: scale(1.05);
+        }
+
+        /* SEÇÕES DE CONTEÚDO (CARDS) */
+        .grade-conteudo {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .card-conteudo {
+            cursor: pointer;
+            background-color: #1f2937;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-conteudo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px rgba(147, 51, 234, 0.4);
+        }
+
+        .card-conteudo img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 2/3; /* Proporção de pôster */
+        }
+
+        .card-conteudo .info {
+            padding: 0.75rem;
+        }
+
+        .card-conteudo .info p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* RODAPÉ / FOOTER */
+        .rodape {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+        }
+
+        .rodape p {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .rodape a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.75rem;
+            margin: 0 0.5rem;
+        }
+
+        .rodape a:hover {
+            color: #c084fc;
+        }
+
+        /* PÁGINA DE DETALHES */
+        .btn-voltar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: #c084fc;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .btn-voltar:hover {
+            color: #9333ea;
+        }
+
+        .detalhes-card {
+            background-color: #1f2937;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .detalhes-conteudo {
+            display: flex;
+            flex-direction: column; /* Pilha em mobile */
+            gap: 1.5rem;
+        }
+
+        .detalhes-poster {
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 250px; /* Limita em mobile */
+            margin: 0 auto;
+        }
+
+        .detalhes-poster img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            aspect-ratio: 2/3;
+        }
+
+        .detalhes-info {
+            width: 100%;
+        }
+
+        .detalhes-info h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .detalhes-info .subtitulo {
+            font-size: 1rem;
+            color: #c084fc;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .detalhes-info .metadados {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .detalhes-info .metadados span:first-child {
+            background-color: #f59e0b;
+            color: #111827;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .detalhes-info .descricao {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .lista-episodios {
+            margin-top: 2rem;
+        }
+
+        .lista-episodios h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #374151;
+            padding-bottom: 0.5rem;
+        }
+
+        .lista-episodios ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .lista-episodios li {
+            padding: 1rem;
+            background-color: #374151;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lista-episodios li:hover {
+            background-color: #4b5563;
+        }
+        
+        /* Utilitário para esconder e mostrar views */
+        .hidden-view {
+            display: none;
+        }
+
+
+        /* RESPONSIVIDADE (Ajustes para Tablet e Desktop) */
+
+        /* Tamanho de tela Tablet (sm) */
+        @media (min-width: 640px) {
+            .container {
+                padding: 2rem;
+            }
+            .grade-conteudo {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .destaque-overlay {
+                padding: 3rem;
+            }
+            .destaque-overlay h3 {
+                font-size: 3rem;
+            }
+        }
+
+        /* Tamanho de tela Desktop (md) */
+        @media (min-width: 768px) {
+            .cabecalho .nav-links {
+                display: flex;
+            }
+            .grade-conteudo {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .destaque-overlay {
+                padding: 3rem 4rem;
+            }
+            .destaque-overlay h3 {
+                font-size: 4rem;
+            }
+            /* Detalhes para Desktop: lado a lado */
+            .detalhes-conteudo {
+                flex-direction: row;
+                gap: 2rem;
+            }
+            .detalhes-card {
+                padding: 3rem;
+            }
+            .detalhes-poster {
+                width: 30%;
+                max-width: none;
+                margin: 0;
+            }
+            .detalhes-info {
+                width: 70%;
+            }
+            .detalhes-info h2 {
+                font-size: 4rem;
+            }
+        }
+
+        /* Tamanho de tela Desktop Grande (lg) */
+        @media (min-width: 1024px) {
+            .grade-conteudo {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .detalhes-info h2 {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <a href="#" onclick="navegar('home-view')" class="logo">
+            SAMUEL<span>FLIX</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#" onclick="navegar('home-view')">Início</a>
+            <a href="#">Filmes</a>
+            <a href="#">Séries</a>
+            <a href="#">Minha Lista</a>
+        </nav>
+        <button class="btn-perfil">
+            Perfil
+        </button>
+    </header>
+
+    <main class="container">
+        
+        <!-- PÁGINA HOME -->
+        <div id="home-view">
+            <!-- SEÇÃO 1: DESTAQUE PRINCIPAL (HERO) -->
+            <section class="secao-destaque">
+                <h2 class="titulo-secao">Pirataria Destaque da Semana</h2>
+                <div class="destaque-card">
+                    <!-- Imagem de Destaque REAL -->
+                    <img 
+                        src="https://picsum.photos/1200/500?random=1" 
+                        alt="Pôster do Destaque da Semana: A Ascensão de Ômega" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x500/270b42/ffffff?text=A+Ascensão+de+Ômega+(Imagem+Indisponível)'; this.style.minHeight='250px';"
+                    >
+                    <!-- Overlay de Informações -->
+                    <div class="destaque-overlay">
+                        <h3>Samuel o Ômega</h3>
+                        <p>
+                            Nesta ficção científica épica, a humanidade deve enfrentar a inteligência artificial mais avançada já criada, que agora busca a dominação global.
+                        </p>
+                        <!-- BOTÃO COM FUNÇÃO JS PARA IR PARA DETALHES -->
+                        <button onclick="navegar('details-view')" class="btn-assistir">
+                            Assistir Agora
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 2: FILMES EM DESTAQUE -->
+            <section class="secao-destaque">
+                <h2 class="titulo-secao">Filmes Mais Populares</h2>
+                <div class="grade-conteudo">
+                    <!-- Cartão de Filme 1 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=2" alt="O Colapso Final">
+                        <div class="info">
+                            <p>A culpa é do samuel</p>
+                        </div>
+                    </a>
+                
+                    <!-- Cartão de Filme 2 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=4" alt="A Lenda dos Nove Sóis">
+                        <div class="info">
+                            <p>O senhor dos bugs</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Filme 3 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=5" alt="O Enigma do Relógio">
+                        <div class="info">
+                            <p>Como treinar o seu aluno</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Filme 4 (Mostra em telas maiores) -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo hidden-sm">
+                        <img src="https://picsum.photos/300/450?random=6" alt="Férias Inesperadas">
+                        <div class="info">
+                            <p>Samuel e o código perdido</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 3: SÉRIES ORIGINAIS -->
+            <section class="secao-destaque">
+                <h2 class="titulo-secao">Séries Originais SAMUELFLIX</h2>
+                <div class="grade-conteudo">
+                    <!-- Cartão de Série 1 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=7" alt="Projecto Éter">
+                        <div class="info">
+                            <p>Projecto Éter</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Série 2 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=8" alt="O Trono de Jade">
+                        <div class="info">
+                            <p>Samuel o grande</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Série 3 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo">
+                        <img src="https://picsum.photos/300/450?random=9" alt="A Dama de Preto">
+                        <div class="info">
+                            <p>A dama de Preto</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Série 4 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo hidden-sm">
+                        <img src="https://picsum.photos/300/450?random=10" alt="Os Últimos Dias">
+                        <div class="info">
+                            <p>De volta ao bug</p>
+                        </div>
+                    </a>
+                    <!-- Cartão de Série 5 -->
+                    <a href="#" onclick="navegar('details-view')" class="card-conteudo hidden-md">
+                        <img src="https://picsum.photos/300/450?random=11" alt="A Família">
+                        <div class="info">
+                            <p>A Família samuela</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+        
+        <!-- PÁGINA DE DETALHES (Inicialmente escondida) -->
+        <div id="details-view" class="hidden-view">
+            <!-- Botão Voltar (Chama JS para retornar à Home) -->
+            <button onclick="navegar('home-view')" class="btn-voltar">
+                <!-- Ícone de seta para esquerda (SVG Simples) -->
+                <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span>Voltar para a Home</span>
+            </button>
+
+            <!-- SEÇÃO DE DETALHES DO CONTEÚDO -->
+            <div class="detalhes-card">
+                <div class="detalhes-conteudo">
+                    <!-- Poster de Detalhes REAL -->
+                    <div class="detalhes-poster">
+                        <img 
+                            src="https://picsum.photos/400/600?random=7" 
+                            alt="Pôster da série Projecto Éter"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x600/1e3a8a/ffffff?text=Projecto+Éter+(Imagem+Indisponível)';"
+                        >
+                    </div>
+                    
+                    <!-- Informações -->
+                    <div class="detalhes-info">
+                        <h2>Projecto Éter</h2>
+                        <p class="subtitulo">Série Original | 3 Temporadas | 2023</p>
+                        
+                        <div class="metadados">
+                            <span>IMDb 9.2</span>
+                            <span class="text-gray-300">Classificação: 14+</span>
+                        </div>
+
+                        <p class="descricao">
+                            Um grupo de cientistas descobre uma frequência de rádio misteriosa que os leva a um universo paralelo, desencadeando uma corrida desesperada para proteger a Terra de uma ameaça extradimensional. A série explora a complexidade da moralidade humana e as consequências não intencionais da inovação.
+                        </p>
+
+                        <p class="text-gray-400 mb-6">
+                            <span class="font-bold text-white">Criadores:</span> Jane Doe e John Smith. <span class="font-bold text-white">Elenco Principal:</span> Samuel L., Maria S., João P.
+                        </p>
+
+                        <!-- Botão de Ação -->
+                        <button class="btn-assistir">
+                            Assistir Episódio 1
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Seção de Episódios/Conteúdo Relacionado -->
+                <div class="lista-episodios">
+                    <h3>Episódios (T01)</h3>
+                    <ul>
+                        <li>
+                            <span class="font-semibold">E01: A Frequência Silenciosa</span>
+                            <span class="text-sm text-gray-400">45 min</span>
+                        </li>
+                        <li>
+                            <span class="font-semibold">E02: O Ponto de Convergência</span>
+                            <span class="text-sm text-gray-400">52 min</span>
+                        </li>
+                        <li>
+                            <span class="font-semibold">E03: A Revelação do Segundo Sol</span>
+                            <span class="text-sm text-gray-400">60 min</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>© 2025 SAMUELFLIX - Todos os direitos reservados.</p>
+        <div class="mt-2">
+            <a href="#">Termos de Uso</a>
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Ajuda </a>
+        </div>
+    </footer>
+
+    <!-- CÓDIGO JAVASCRIPT para simular a navegação entre as "páginas" -->
+    <script>
+        // Função para alternar entre as visualizações (Home e Detalhes)
+        function navegar(viewId) {
+            // Esconde todas as views
+            document.getElementById('home-view').classList.add('hidden-view');
+            document.getElementById('details-view').classList.add('hidden-view');
+            
+            // Mostra a view desejada
+            document.getElementById(viewId).classList.remove('hidden-view');
+            
+            // Role para o topo ao trocar de 'página'
+            window.scrollTo(0, 0); 
+        }
+
+        // Garante que a Home (index) esteja visível ao carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            navegar('home-view'); 
+        });
+    </script>
+    
+</body>
+</html>
